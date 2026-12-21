@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1180</width><height>800</height></rect>
+  </property>
+  <property name="windowTitle"><string>Управление практикой студентов</string></property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#centralwidget, QStackedWidget { background-color: #FFFFFF; }
+QWidget#page_auth, QWidget#page_orders, QWidget#page_order_edit, QWidget#page_assignments, QWidget#page_assignment_edit, QWidget#orders_scroll_contents, QWidget#assignments_scroll_contents { background-color: #FFFFFF; }
+QFrame#header_frame, QFrame#orders_filter_frame, QFrame#order_edit_frame, QFrame#assignment_edit_frame { background-color: #FFF4CC; }
+QPushButton { background-color: #FFF4CC; border: 1px solid #E6C25A; border-radius: 8px; padding: 6px 12px; color: #000000; font-family: "Calibri"; }
+QPushButton:hover { background-color: #E6C25A; color: #000000; }
+QPushButton#try_to_auth_btn, QPushButton#add_order_btn, QPushButton#order_save_btn, QPushButton#add_assignment_btn, QPushButton#assign_save_btn { background-color: #E6C25A; border: none; color: #000000; font-weight: bold; }
+QPushButton#try_to_auth_btn:hover, QPushButton#add_order_btn:hover, QPushButton#order_save_btn:hover, QPushButton#add_assignment_btn:hover, QPushButton#assign_save_btn:hover { background-color: #D4AF37; }
+QLineEdit, QComboBox, QListWidget { background-color: #FFFFFF; border: 1px solid #E6C25A; border-radius: 4px; padding: 4px; font-family: "Calibri"; }
+QLabel { background-color: transparent; font-family: "Calibri"; }
+QScrollArea { background-color: #FFFFFF; border: 1px solid #E6C25A; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="root_layout">
+    <item>
+     <widget class="QFrame" name="header_frame">
+      <property name="minimumSize"><size><width>0</width><height>110</height></size></property>
+      <layout class="QHBoxLayout" name="header_layout">
+       <item>
+        <widget class="QLabel" name="logo_lbl">
+         <property name="minimumSize"><size><width>90</width><height>90</height></size></property>
+         <property name="maximumSize"><size><width>90</width><height>90</height></size></property>
+         <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="title_lbl">
+         <property name="font"><font><pointsize>26</pointsize><family>Calibri</family></font></property>
+         <property name="text"><string>Управление практикой</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="fio_lbl">
+         <property name="minimumSize"><size><width>260</width><height>0</height></size></property>
+         <property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property>
+        </widget>
+       </item>
+       <item><widget class="QPushButton" name="logout_btn"><property name="text"><string>Выйти</string></property></widget></item>
+       <item><widget class="QPushButton" name="assignments_btn"><property name="text"><string>Назначения на практику</string></property></widget></item>
+       <item><widget class="QPushButton" name="orders_btn"><property name="text"><string>Приказы</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <!-- Страница авторизации -->
+      <widget class="QWidget" name="page_auth">
+       <layout class="QVBoxLayout" name="auth_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QWidget" name="auth_center" native="true">
+          <property name="maximumSize"><size><width>340</width><height>16777215</height></size></property>
+          <layout class="QVBoxLayout" name="auth_layout">
+           <item>
+            <widget class="QLabel" name="auth_title_lbl">
+             <property name="font"><font><pointsize>24</pointsize><family>Calibri</family></font></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+             <property name="text"><string>Авторизация</string></property>
+            </widget>
+           </item>
+           <item><widget class="QLineEdit" name="login_le"><property name="placeholderText"><string>Логин</string></property></widget></item>
+           <item>
+            <widget class="QLineEdit" name="pass_le">
+             <property name="echoMode"><enum>QLineEdit::EchoMode::Password</enum></property>
+             <property name="placeholderText"><string>Пароль</string></property>
+            </widget>
+           </item>
+           <item><widget class="QLabel" name="auth_error_lbl"><property name="text"><string/></property></widget></item>
+           <item><widget class="QPushButton" name="try_to_auth_btn"><property name="text"><string>Войти</string></property></widget></item>
+           <item><widget class="QPushButton" name="guest_btn"><property name="text"><string>Продолжить как гость</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- Страница списка приказов -->
+      <widget class="QWidget" name="page_orders">
+       <layout class="QVBoxLayout" name="orders_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QLabel" name="orders_title_lbl">
+          <property name="font"><font><pointsize>24</pointsize><family>Calibri</family></font></property>
+          <property name="text"><string>Приказы о практике</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="orders_filter_frame">
+          <layout class="QHBoxLayout" name="orders_filter_layout">
+           <item><widget class="QComboBox" name="type_filter_cb"/></item>
+           <item><widget class="QComboBox" name="sort_date_cb"/></item>
+           <item><widget class="QLineEdit" name="search_le"><property name="placeholderText"><string>Поиск по всем данным...</string></property></widget></item>
+           <item><widget class="QPushButton" name="add_order_btn"><property name="text"><string>Добавить приказ</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="orders_scroll">
+          <property name="widgetResizable"><bool>true</bool></property>
+          <widget class="QWidget" name="orders_scroll_contents">
+           <layout class="QVBoxLayout" name="orders_scroll_layout"/>
+          </widget>
+         </widget>
+        </item>
+        <item><widget class="QPushButton" name="orders_back_btn"><property name="text"><string>Выйти / Назад</string></property></widget></item>
+       </layout>
+      </widget>
+
+      <!-- Страница добавления/редактирования приказа -->
+      <widget class="QWidget" name="page_order_edit">
+       <layout class="QHBoxLayout" name="order_edit_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QFrame" name="order_edit_frame">
+          <layout class="QVBoxLayout" name="order_edit_layout">
+           <item>
+            <widget class="QLabel" name="order_edit_title_lbl">
+             <property name="font"><font><pointsize>22</pointsize><family>Calibri</family></font></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+             <property name="text"><string>Форма приказа</string></property>
+            </widget>
+           </item>
+           <item><widget class="QLineEdit" name="order_id_le"><property name="placeholderText"><string>ID приказа</string></property><property name="readOnly"><bool>true</bool></property></widget></item>
+           <item><widget class="QLineEdit" name="order_number_le"><property name="placeholderText"><string>Номер приказа (например, 238/25-У)</string></property></widget></item>
+           <item><widget class="QLineEdit" name="order_date_le"><property name="placeholderText"><string>Дата приказа (ДД.ММ.ГГГГ)</string></property></widget></item>
+           <item><widget class="QLabel" name="lbl_type"><property name="text"><string>Вид практики:</string></property></widget></item>
+           <item><widget class="QComboBox" name="order_type_cb"/></item>
+           <item><widget class="QLabel" name="lbl_group"><property name="text"><string>Группа:</string></property></widget></item>
+           <item><widget class="QComboBox" name="order_group_cb"/></item>
+           <item><widget class="QLineEdit" name="order_date_start_le"><property name="placeholderText"><string>Дата начала практики (ДД.ММ.ГГГГ)</string></property></widget></item>
+           <item><widget class="QLineEdit" name="order_date_end_le"><property name="placeholderText"><string>Дата окончания практики (ДД.ММ.ГГГГ)</string></property></widget></item>
+           <item><widget class="QLineEdit" name="order_report_date_le"><property name="placeholderText"><string>Дата сдачи отчёта (ДД.ММ.ГГГГ)</string></property></widget></item>
+           <item><widget class="QLabel" name="lbl_teacher"><property name="text"><string>Ответственный преподаватель:</string></property></widget></item>
+           <item><widget class="QComboBox" name="order_teacher_cb"/></item>
+           <item><widget class="QLabel" name="lbl_status"><property name="text"><string>Статус:</string></property></widget></item>
+           <item><widget class="QComboBox" name="order_status_cb"/></item>
+           <item><widget class="QPushButton" name="order_save_btn"><property name="text"><string>Сохранить</string></property></widget></item>
+           <item><widget class="QPushButton" name="order_delete_btn"><property name="text"><string>Удалить</string></property></widget></item>
+           <item><widget class="QPushButton" name="order_back_btn"><property name="text"><string>Назад</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- Страница назначений на практику -->
+      <widget class="QWidget" name="page_assignments">
+       <layout class="QVBoxLayout" name="assignments_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QLabel" name="assignments_title_lbl">
+          <property name="font"><font><pointsize>24</pointsize><family>Calibri</family></font></property>
+          <property name="text"><string>Назначения на практику</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="assignments_scroll">
+          <property name="widgetResizable"><bool>true</bool></property>
+          <widget class="QWidget" name="assignments_scroll_contents">
+           <layout class="QVBoxLayout" name="assignments_scroll_layout"/>
+          </widget>
+         </widget>
+        </item>
+        <item><widget class="QPushButton" name="add_assignment_btn"><property name="text"><string>Добавить назначение</string></property></widget></item>
+        <item><widget class="QPushButton" name="assignments_back_btn"><property name="text"><string>Назад</string></property></widget></item>
+       </layout>
+      </widget>
+
+      <!-- Страница добавления/редактирования назначения -->
+      <widget class="QWidget" name="page_assignment_edit">
+       <layout class="QHBoxLayout" name="assignment_edit_main_layout">
+        <item alignment="Qt::AlignmentFlag::AlignCenter">
+         <widget class="QFrame" name="assignment_edit_frame">
+          <layout class="QVBoxLayout" name="assignment_edit_layout">
+           <item>
+            <widget class="QLabel" name="assign_edit_title_lbl">
+             <property name="font"><font><pointsize>22</pointsize><family>Calibri</family></font></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+             <property name="text"><string>Форма назначения</string></property>
+            </widget>
+           </item>
+           <item><widget class="QLineEdit" name="assign_id_le"><property name="placeholderText"><string>ID назначения</string></property><property name="readOnly"><bool>true</bool></property></widget></item>
+           <item><widget class="QLabel" name="lbl_assign_order"><property name="text"><string>Приказ о практике:</string></property></widget></item>
+           <item><widget class="QComboBox" name="assign_order_cb"/></item>
+           <item><widget class="QLabel" name="lbl_assign_student"><property name="text"><string>Студент:</string></property></widget></item>
+           <item><widget class="QComboBox" name="assign_student_cb"/></item>
+           <item><widget class="QLabel" name="lbl_assign_org"><property name="text"><string>Организация:</string></property></widget></item>
+           <item><widget class="QComboBox" name="assign_org_cb"/></item>
+           <item><widget class="QLineEdit" name="assign_position_le"><property name="placeholderText"><string>Должность</string></property></widget></item>
+           <item><widget class="QLabel" name="lbl_assign_supervisor"><property name="text"><string>Руководитель от техникума:</string></property></widget></item>
+           <item><widget class="QComboBox" name="assign_supervisor_cb"/></item>
+           <item><widget class="QLabel" name="lbl_assign_status"><property name="text"><string>Статус:</string></property></widget></item>
+           <item><widget class="QComboBox" name="assign_status_cb"/></item>
+           <item><widget class="QLineEdit" name="assign_date_le"><property name="placeholderText"><string>Дата назначения (ДД.ММ.ГГГГ)</string></property></widget></item>
+           <item><widget class="QPushButton" name="assign_save_btn"><property name="text"><string>Сохранить</string></property></widget></item>
+           <item><widget class="QPushButton" name="assign_delete_btn"><property name="text"><string>Удалить</string></property></widget></item>
+           <item><widget class="QPushButton" name="assign_back_btn"><property name="text"><string>Назад</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
